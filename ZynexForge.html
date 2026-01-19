@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ZynexForge | Premium Web, App & Hosting Solutions</title>
+    <meta name="description" content="Cheapest Game Hosting, VPS, Web Development, and Discord Bots. Plans starting at ₹49 INR.">
+    <meta name="theme-color" content="#101921">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "ZynexForge",
+      "url": "https://zynexforge.com",
+      "logo": "https://cdn.discordapp.com/attachments/1353980807966101539/1462459818043379806/Picsart_25-12-13_18-39-32-324.png?ex=696e4557&is=696cf3d7&hm=5b75990f1b5ffe302a8254e8110489ec92efc405d789c3f4972dbbc027a8e20b&",
+      "sameAs": ["https://github.com/ZynexForge", "https://dsc.gg/zynex-forge"]
+    }
+    </script>
+
+    <style>
+        :root {
+            /* Brand Colors */
+            --bg-base: #080c10;
+            --bg-dark: #05080a;
+            --gradient-core: #1A52A1;
+            --glow-accent: #2CCAFF;
+            --cta-primary: #2567FC;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            
+            /* Glass & Borders */
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --bg-glass: rgba(12, 18, 24, 0.7);
+            --bg-glass-heavy: rgba(8, 12, 16, 0.95);
+            
+            /* Dimensions */
+            --nav-height: 80px;
+            --max-width: 1200px;
+            
+            /* Animation */
+            --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* RESET */
+        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3, h4, .font-heading { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #fff 30%, var(--glow-accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+        }
+        .text-accent { color: var(--glow-accent); }
+        .text-muted { color: var(--text-muted); }
+        .font-bold { font-weight: 700; color: #fff; }
+        
+        .h1 { font-size: clamp(2.2rem, 5vw, 4.5rem); font-weight: 700; line-height: 1.1; }
+        .h2 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; line-height: 1.2; margin-bottom: 1rem; }
+        .h3 { font-size: 1.4rem; font-weight: 600; margin-bottom: 0.5rem; }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+        /* LAYOUT */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+        .section-py { padding-top: 100px; padding-bottom: 60px; }
+        .grid { display: grid; gap: 2rem; }
+        .flex { display: flex; align-items: center; }
+        .flex-col { display: flex; flex-direction: column; }
+        .justify-between { justify-content: space-between; }
+        .center { justify-content: center; align-items: center; }
+        .text-center { text-align: center; }
+
+        /* BACKGROUNDS */
+        .bg-grid {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0; pointer-events: none;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+            -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+        }
+        .bg-orb {
+            position: fixed; border-radius: 50%; filter: blur(90px); z-index: -1; opacity: 0.2;
+        }
+        .orb-1 { top: -10%; left: -20%; width: 60vw; height: 60vw; background: var(--gradient-core); }
+        .orb-2 { bottom: -10%; right: -20%; width: 70vw; height: 70vw; background: var(--cta-primary); }
+
+        /* GLASS COMPONENTS */
+        .glass-panel {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 14px 28px; border-radius: 8px;
+            font-weight: 600; font-size: 0.95rem;
+            transition: all 0.3s var(--ease-premium);
+            position: relative; overflow: hidden; white-space: nowrap; gap: 8px;
+        }
+        .btn-primary {
+            background: var(--cta-primary); color: #fff;
+            box-shadow: 0 0 25px rgba(37, 103, 252, 0.2);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .btn-primary:hover {
+            background: #1a5af5;
+            box-shadow: 0 0 40px rgba(37, 103, 252, 0.4);
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent; border: 1px solid var(--border-glass); color: var(--text-main);
+        }
+        .btn-outline:hover {
+            border-color: var(--glow-accent); background: rgba(44, 202, 255, 0.05);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; height: var(--nav-height);
+            z-index: 100; border-bottom: 1px solid rgba(255,255,255,0.05);
+            background: rgba(8, 12, 16, 0.8); backdrop-filter: blur(10px);
+        }
+        .nav-inner { height: 100%; }
+        
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-logo { height: 40px; width: auto; object-fit: contain; }
+        .brand-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.25rem; color: #fff; letter-spacing: -0.02em; }
+        
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-link { font-size: 0.9rem; color: var(--text-muted); position: relative; font-weight: 500; }
+        .nav-link:hover, .nav-link.active { color: #fff; }
+        .nav-link.active::after {
+            content: ''; position: absolute; bottom: -29px; left: 0; width: 100%; height: 2px;
+            background: var(--glow-accent); box-shadow: 0 -5px 15px var(--glow-accent);
+        }
+
+        /* 3D REACTOR ELEMENT */
+        .core-wrapper {
+            width: 320px; height: 320px;
+            position: relative; perspective: 1000px;
+        }
+        .reactor {
+            width: 100%; height: 100%; position: relative;
+            transform-style: preserve-3d;
+            animation: float 6s ease-in-out infinite;
+        }
+        .reactor-ring {
+            position: absolute; top: 50%; left: 50%;
+            border-radius: 50%; border: 1px solid rgba(44, 202, 255, 0.3);
+            box-shadow: 0 0 15px rgba(44, 202, 255, 0.05);
+        }
+        .ring-outer { width: 100%; height: 100%; border-left: 2px solid var(--glow-accent); border-right: 2px solid transparent; animation: spin3D 15s linear infinite; }
+        .ring-middle { width: 75%; height: 75%; border-top: 2px solid var(--cta-primary); border-bottom: 2px solid transparent; animation: spin3DReverse 10s linear infinite; }
+        .ring-inner { width: 50%; height: 50%; border: 1px dashed rgba(255,255,255,0.4); animation: spin3D 8s linear infinite; }
+        .reactor-core {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 60px; height: 60px; background: radial-gradient(circle, #fff, var(--glow-accent));
+            border-radius: 50%; box-shadow: 0 0 50px var(--glow-accent), 0 0 100px var(--cta-primary);
+            animation: pulse 3s ease-in-out infinite;
+        }
+        @keyframes spin3D { 0% { transform: translate(-50%, -50%) rotateX(0) rotateY(0); } 100% { transform: translate(-50%, -50%) rotateX(360deg) rotateY(360deg); } }
+        @keyframes spin3DReverse { 0% { transform: translate(-50%, -50%) rotateX(0) rotateY(0); } 100% { transform: translate(-50%, -50%) rotateX(-360deg) rotateY(360deg); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        @keyframes pulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; } 50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; } }
+
+        /* SECTIONS & CARDS */
+        main { position: relative; min-height: 100vh; padding-top: var(--nav-height); }
+        .page-section { display: none; animation: fadeIn 0.6s var(--ease-premium) forwards; }
+        .page-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); filter: blur(5px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+
+        .hero-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; min-height: calc(100vh - var(--nav-height)); gap: 4rem; }
+        .feature-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        
+        .tilt-card { perspective: 1000px; height: 100%; }
+        .card-content {
+            height: 100%; padding: 2.5rem 2rem; border-radius: 12px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 100%);
+            border: 1px solid var(--border-glass);
+            transition: transform 0.1s, border-color 0.3s, box-shadow 0.3s;
+            display: flex; flex-direction: column;
+        }
+        @media (hover: hover) {
+            .tilt-card:hover .card-content { border-color: var(--glow-accent); box-shadow: 0 10px 40px -10px rgba(44, 202, 255, 0.15); }
+        }
+
+        /* TECH STACK SECTION */
+        .tech-section { margin-top: 5rem; text-align: center; }
+        .tech-title { font-size: 0.9rem; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 2rem; opacity: 0.7; }
+        .tech-grid { display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap; align-items: center; }
+        .tech-item { display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: 0.5; transition: 0.3s; cursor: default; }
+        .tech-item:hover { opacity: 1; transform: translateY(-3px); }
+        .tech-icon { width: 40px; height: 40px; fill: #fff; }
+        .tech-name { font-size: 0.8rem; font-weight: 600; color: #fff; }
+        
+        .tech-item:hover .tech-icon.node { fill: #6CC24A; }
+        .tech-item:hover .tech-icon.react { fill: #61DAFB; }
+        .tech-item:hover .tech-icon.python { fill: #3776AB; }
+        .tech-item:hover .tech-icon.java { fill: #F89820; }
+        .tech-item:hover .tech-icon.ts { fill: #3178C6; }
+        .tech-item:hover .tech-icon.docker { fill: #2496ED; }
+        .tech-item:hover .tech-icon.mongo { fill: #47A248; }
+        .tech-item:hover .tech-icon.next { fill: #fff; }
+        .tech-item:hover .tech-icon.tailwind { fill: #38bdf8; }
+
+        /* PRICING */
+        .badge {
+            position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+            background: linear-gradient(90deg, var(--cta-primary), var(--glow-accent));
+            color: #000; font-size: 0.75rem; font-weight: 700; padding: 4px 16px; border-radius: 20px;
+            box-shadow: 0 0 15px rgba(44, 202, 255, 0.4); z-index: 2;
+        }
+        .price { font-size: 2.2rem; font-weight: 700; font-family: 'Space Grotesk'; color: #fff; margin: 10px 0; }
+        .price span { font-size: 0.9rem; color: var(--text-muted); font-weight: 400; }
+        .features-list li { margin-bottom: 0.8rem; font-size: 0.9rem; display: flex; align-items: center; gap: 10px; color: var(--text-muted); }
+        .features-list li svg { fill: var(--glow-accent); width: 16px; flex-shrink: 0; }
+
+        /* CONTACT FORM */
+        .contact-form input, .contact-form textarea {
+            width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border-glass);
+            padding: 16px; border-radius: 8px; color: #fff; margin-bottom: 1rem;
+            font-family: 'Inter'; font-size: 1rem; transition: 0.3s;
+        }
+        .contact-form input:focus, .contact-form textarea:focus { border-color: var(--cta-primary); box-shadow: 0 0 15px rgba(37, 103, 252, 0.15); }
+
+        /* LEGAL PAGES */
+        .legal-text h2 { color: var(--glow-accent); margin-top: 2rem; font-size: 1.3rem; }
+        .legal-text p, .legal-text ul { color: var(--text-muted); margin-bottom: 1rem; font-size: 0.95rem; }
+        .legal-text ul { padding-left: 20px; }
+
+        /* FOOTER PROFESSIONAL */
+        .footer-premium {
+            border-top: 1px solid var(--border-glass);
+            background: var(--bg-dark);
+            padding: 5rem 0 2rem;
+            position: relative; z-index: 5;
+            font-size: 0.9rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 3rem; margin-bottom: 3rem;
+        }
+        .footer-col h4 { font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 1.5rem; font-family: 'Space Grotesk'; }
+        .footer-col ul li { margin-bottom: 0.8rem; }
+        .footer-col ul li a { color: var(--text-muted); transition: 0.3s; }
+        .footer-col ul li a:hover { color: var(--glow-accent); padding-left: 4px; }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 2rem; display: flex; justify-content: space-between; align-items: center;
+            color: rgba(255,255,255,0.4); font-size: 0.85rem;
+        }
+
+        /* MOBILE NAV */
+        .mobile-toggle { display: none; color: #fff; z-index: 102; padding: 10px; }
+        .mobile-menu {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: var(--bg-glass-heavy); backdrop-filter: blur(20px);
+            z-index: 101; display: flex; flex-direction: column;
+            opacity: 0; pointer-events: none; transition: 0.4s;
+            justify-content: center; align-items: center; gap: 2rem;
+        }
+        .mobile-menu.active { opacity: 1; pointer-events: all; }
+        .mobile-link { font-size: 1.8rem; font-weight: 700; font-family: 'Space Grotesk'; color: #fff; }
+
+        /* === RESPONSIVE BREAKPOINTS (Mobile Optimization) === */
+        @media (max-width: 968px) {
+            .hero-layout { grid-template-columns: 1fr; text-align: center; gap: 3rem; padding-top: 2rem; }
+            .hero-layout .flex { justify-content: center; }
+            
+            /* Resize Reactor for Mobile */
+            .core-wrapper { margin: 2rem auto; width: 220px; height: 220px; }
+            .reactor-core { width: 40px; height: 40px; }
+            
+            /* Navigation */
+            .nav-links, .desktop-cta { display: none; }
+            .mobile-toggle { display: block; }
+            
+            /* Grids Stack */
+            .grid[style*="2fr 1fr"], .grid[style*="1fr 1fr"] { grid-template-columns: 1fr !important; }
+            .feature-grid { grid-template-columns: 1fr; } /* Stack cards 1 per row */
+            .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
+            .tech-grid { gap: 1.5rem; }
+            
+            /* Adjust Typography */
+            .section-py { padding-top: 80px; padding-bottom: 60px; }
+            .brand-name { font-size: 1.1rem; }
+            .footer-bottom { flex-direction: column; gap: 1rem; }
+            
+            /* Buttons full width on mobile */
+            .btn { width: 100%; }
+            .flex.gap-4 { flex-direction: column; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <nav class="navbar glass-panel">
+        <div class="container flex justify-between nav-inner">
+            <a href="#home" class="brand">
+                <img src="https://cdn.discordapp.com/attachments/1353980807966101539/1462459818043379806/Picsart_25-12-13_18-39-32-324.png?ex=696e4557&is=696cf3d7&hm=5b75990f1b5ffe302a8254e8110489ec92efc405d789c3f4972dbbc027a8e20b&" alt="ZynexForge" class="brand-logo">
+                <span class="brand-name">ZynexForge</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="flex gap-4">
+                <a href="https://dsc.gg/zynex-forge" target="_blank" class="btn btn-primary desktop-cta">Start Building</a>
+                <button class="mobile-toggle" onclick="toggleMenu()">
+                    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" class="mobile-link" onclick="toggleMenu()">Home</a>
+        <a href="#about" class="mobile-link" onclick="toggleMenu()">About</a>
+        <a href="#services" class="mobile-link" onclick="toggleMenu()">Services</a>
+        <a href="#pricing" class="mobile-link" onclick="toggleMenu()">Pricing</a>
+        <a href="#contact" class="mobile-link" onclick="toggleMenu()">Contact</a>
+        <div style="width: 80%; margin-top: 1rem;">
+            <a href="https://dsc.gg/zynex-forge" class="btn btn-primary">Join Discord</a>
+        </div>
+    </div>
+
+    <main id="app">
+        
+        <section id="home" class="page-section active">
+            <div class="container hero-layout">
+                <div class="hero-content">
+                    <h1 class="h1">
+                        ZynexForge<br>
+                        <span class="text-gradient">Host Like A Pro</span>
+                    </h1>
+                    <p class="text-muted" style="margin: 1.5rem 0; font-size: 1.1rem; max-width: 500px; line-height: 1.7;">
+                        The ultimate studio for Web, App, and Discord Automation. Engineered for speed, security, and affordability.
+                    </p>
+                    
+                    <div class="flex gap-4">
+                        <a href="#pricing" class="btn btn-primary">View Plans</a>
+                        <a href="#services" class="btn btn-outline">Our Services</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual center flex">
+                    <div class="core-wrapper">
+                        <div class="reactor">
+                            <div class="reactor-ring ring-outer"></div>
+                            <div class="reactor-ring ring-middle"></div>
+                            <div class="reactor-ring ring-inner"></div>
+                            <div class="reactor-core"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="glass-panel" style="padding: 2rem; border-radius: 12px; margin-top: -2rem; position: relative; z-index: 5;">
+                    <div class="grid feature-grid text-center">
+                        <div><h4 class="h2 text-accent">19+</h4><p class="text-muted">Systems Built</p></div>
+                        <div><h4 class="h2 text-accent">99.9%</h4><p class="text-muted">Uptime Guarantee</p></div>
+                        <div><h4 class="h2 text-accent">24/7</h4><p class="text-muted">Discord Support</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container tech-section">
+                <div class="tech-title">Powered By Modern Technology</div>
+                <div class="tech-grid">
+                    <div class="tech-item"><svg class="tech-icon node" viewBox="0 0 24 24"><path d="M12 0L1.75 6v12L12 24l10.25-6V6L12 0zm-1.5 19.5v-5.5l-4.75-2.75v5.5l4.75 2.75zm1.5-1.25l-4.75-2.75 4.75-2.75 4.75 2.75-4.75 2.75zm1.5-4.25v-5.5l4.75 2.75v5.5l-4.75-2.75z"/></svg><span class="tech-name">Node.js</span></div>
+                    <div class="tech-item"><svg class="tech-icon react" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 2.25c5.385 0 9.75 4.365 9.75 9.75S17.385 21.75 12 21.75 2.25 17.385 2.25 12 6.615 2.25 12 2.25zm0 5.25c-2.485 0-4.5 2.015-4.5 4.5s2.015 4.5 4.5 4.5 4.5-2.015 4.5-4.5-2.015-4.5-4.5-4.5z"/></svg><span class="tech-name">React</span></div>
+                    <div class="tech-item"><svg class="tech-icon tailwind" viewBox="0 0 24 24"><path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C7.666 17.818 9.027 19.2 12.001 19.2c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z"/></svg><span class="tech-name">Tailwind</span></div>
+                    <div class="tech-item"><svg class="tech-icon python" viewBox="0 0 24 24"><path d="M12 0c-2.4 0-4.5 1.8-4.5 4h5v2h-8c-2.5 0-4.5 2-4.5 4.5v5c0 2.5 2 4.5 4.5 4.5h2v-5h6v5h2c2.5 0 4.5-2 4.5-4.5v-8c0-2.5-2-4.5-4.5-4.5h-5v-2h5c2.2 0 4.5-1.8 4.5-4s-2-4-4.5-4h-3z"/></svg><span class="tech-name">Python</span></div>
+                    <div class="tech-item"><svg class="tech-icon java" viewBox="0 0 24 24"><path d="M12 0C6 0 2 3 2 6s4 5 10 5 10-2 10-5-4-6-10-6zm0 13c-6 0-10 2-10 5s4 6 10 6 10-3 10-6-4-5-10-5z"/></svg><span class="tech-name">Java</span></div>
+                    <div class="tech-item"><svg class="tech-icon ts" viewBox="0 0 24 24"><path d="M2.25 0h19.5C23 0 24 1 24 2.25v19.5A2.25 2.25 0 0 1 21.75 24H2.25A2.25 2.25 0 0 1 0 21.75V2.25A2.25 2.25 0 0 1 2.25 0zm11.25 10.5h-1.5v9h1.5v-9zm6.75 0h-1.5v6.75h-3.75V19.5h5.25v-9z"/></svg><span class="tech-name">TS</span></div>
+                    <div class="tech-item"><svg class="tech-icon docker" viewBox="0 0 24 24"><path d="M12 0L1.5 6v12L12 24l10.5-6V6L12 0zm-1.5 18h-6v-6h6v6zm7.5 0h-6v-6h6v6zm-7.5-7.5h-6v-6h6v6zm7.5 0h-6v-6h6v6z"/></svg><span class="tech-name">Docker</span></div>
+                    <div class="tech-item"><svg class="tech-icon mongo" viewBox="0 0 24 24"><path d="M12 0c-1.5 10-6 12-6 18s2.5 6 6 6 6-4 6-6-4.5-8-6-18z"/></svg><span class="tech-name">Mongo</span></div>
+                    <div class="tech-item"><svg class="tech-icon next" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm4.5 16.5h-1.5v-6l-4.5 6H9v-9h1.5v6l4.5-6h1.5v9z"/></svg><span class="tech-name">Next.js</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="page-section">
+            <div class="container section-py">
+                <div class="grid" style="grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 4rem;">
+                    
+                    <div>
+                        <span style="color:var(--glow-accent); font-weight:700; letter-spacing:1px; text-transform:uppercase;">Who We Are</span>
+                        <h2 class="h1" style="margin-top: 0.5rem; margin-bottom: 1.5rem;">More Than Just <br><span class="text-gradient">Developers.</span></h2>
+                        <p class="text-muted" style="margin-bottom: 1.5rem;">
+                            ZynexForge was founded on a rebellious idea: premium technology shouldn't cost a fortune. We are a collective of senior engineers, system architects, and designers dedicated to empowering communities.
+                        </p>
+                        <p class="text-muted" style="margin-bottom: 2rem;">
+                            From scaling game servers to building complex web applications, we treat every project as if it were our own. No bloatware, no hidden fees—just pure, high-performance engineering.
+                        </p>
+                        <div class="flex gap-4">
+                            <a href="#contact" class="btn btn-primary">Work With Us</a>
+                        </div>
+                    </div>
+
+                    <div class="grid" style="gap: 1.5rem;">
+                        <div class="tilt-card"><div class="card-content glass-panel" style="padding: 1.5rem;">
+                            <h3 class="h3 text-accent">Innovation</h3>
+                            <p class="text-muted" style="font-size: 0.9rem;">We use cutting-edge stacks like React, Node.js, and Docker to ensure your project is future-proof.</p>
+                        </div></div>
+                        <div class="tilt-card"><div class="card-content glass-panel" style="padding: 1.5rem;">
+                            <h3 class="h3 text-accent">Security</h3>
+                            <p class="text-muted" style="font-size: 0.9rem;">Security isn't an addon. It's the foundation. Every system is built with best-practice protection.</p>
+                        </div></div>
+                        <div class="tilt-card"><div class="card-content glass-panel" style="padding: 1.5rem;">
+                            <h3 class="h3 text-accent">Community</h3>
+                            <p class="text-muted" style="font-size: 0.9rem;">We believe in open communication. Join our Discord and talk directly to the developers.</p>
+                        </div></div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="page-section">
+            <div class="container section-py">
+                <h2 class="h1 text-center" style="margin-bottom: 3rem;">Services <span class="text-gradient">Engineered</span> for Growth.</h2>
+                
+                <div class="grid" style="grid-template-columns: 2fr 1fr; gap: 2rem;">
+                    <div class="grid feature-grid">
+                        <div class="tilt-card"><div class="card-content glass-panel">
+                            <h3 class="h3 text-accent">Full Stack Web</h3>
+                            <p class="text-muted">React, Vue, or HTML5. We build landing pages, dashboards, and portfolios that convert.</p>
+                        </div></div>
+                        <div class="tilt-card"><div class="card-content glass-panel">
+                            <h3 class="h3 text-accent">Hybrid Apps</h3>
+                            <p class="text-muted">Lightweight Android applications with admin panels, push notifications, and modern UI.</p>
+                        </div></div>
+                        <div class="tilt-card"><div class="card-content glass-panel">
+                            <h3 class="h3 text-accent">Discord Bots</h3>
+                            <p class="text-muted">Economy, Moderation, Tickets, Music - fully custom bots hosted 24/7.</p>
+                        </div></div>
+                        <div class="tilt-card"><div class="card-content glass-panel">
+                            <h3 class="h3 text-accent">Hosting</h3>
+                            <p class="text-muted">Managed VPS and Pterodactyl panels setup for game servers and bots.</p>
+                        </div></div>
+                    </div>
+
+                    <div class="glass-panel" style="padding: 2rem; border-radius: 12px; height: fit-content;">
+                        <h3 class="h3" style="margin-bottom: 2rem;">Workflow</h3>
+                        <div style="border-left: 2px solid rgba(255,255,255,0.1); padding-left: 1.5rem; margin-left: 0.5rem;">
+                            <div style="position: relative; margin-bottom: 2rem;">
+                                <div style="position:absolute; left:-2.1rem; top:5px; width:12px; height:12px; background:var(--glow-accent); border-radius:50%;"></div>
+                                <h4 class="text-accent">1. Requirements</h4><p class="text-muted" style="font-size:0.9rem;">We analyze your needs.</p>
+                            </div>
+                            <div style="position: relative; margin-bottom: 2rem;">
+                                <div style="position:absolute; left:-2.1rem; top:5px; width:12px; height:12px; border:2px solid var(--glow-accent); background:var(--bg-base); border-radius:50%;"></div>
+                                <h4 class="text-accent">2. Development</h4><p class="text-muted" style="font-size:0.9rem;">Clean code & testing.</p>
+                            </div>
+                            <div style="position: relative;">
+                                <div style="position:absolute; left:-2.1rem; top:5px; width:12px; height:12px; border:2px solid var(--glow-accent); background:var(--bg-base); border-radius:50%;"></div>
+                                <h4 class="text-accent">3. Delivery</h4><p class="text-muted" style="font-size:0.9rem;">Deployment & support.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="page-section">
+            <div class="container section-py">
+                <div class="text-center" style="margin-bottom: 4rem;">
+                    <span style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); padding:6px 16px; border-radius:20px; font-size:0.85rem; color: #fff;">Affordable Pricing</span>
+                    <h2 class="h1" style="margin-top: 1rem;">Budget Friendly. <span class="text-gradient">Premium Quality.</span></h2>
+                    <p class="text-muted">No hidden fees. What you see is what you pay.</p>
+                </div>
+
+                <h3 class="h3 text-accent" style="margin: 0 0 1.5rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">HOSTING & INFRASTRUCTURE</h3>
+                <div class="grid feature-grid">
+                    
+                    <div class="tilt-card"><div class="card-content glass-panel" style="border-color:var(--glow-accent);">
+                        <span class="badge">Best Value</span>
+                        <h3 class="h3 text-accent">Starter Setup</h3>
+                        <div class="price">₹299 <span>/ one time</span></div>
+                        <p class="text-muted" style="margin-bottom: 0.5rem; font-size: 0.85rem;">Requires your own VPS</p>
+                        <ul class="features-list">
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Pterodactyl + Nebula Theme</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> All Paid Extensions & Blueprints</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Node Setup + Free VPS Bot</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Best Theme Configuration</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary" style="width:100%; margin-top:2rem;">Order Setup</a>
+                    </div></div>
+
+                    <div class="tilt-card"><div class="card-content glass-panel">
+                        <span class="badge" style="background:#fff; color:#000;">Premium</span>
+                        <h3 class="h3">Custom Hosting</h3>
+                        <div class="price">Contact <span>/ quote</span></div>
+                        <p class="text-muted" style="margin-bottom: 0.5rem; font-size: 0.85rem;">VPS Included (OVH/Hostinger)</p>
+                        <ul class="features-list">
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Beast Performance Hardware</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Any Location (Global)</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> VPS Hosting Included Free</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Fully Managed Solution</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline" style="width:100%; margin-top:2rem;">Get Quote</a>
+                    </div></div>
+
+                    <div class="tilt-card"><div class="card-content glass-panel">
+                        <span class="badge">Cheapest</span>
+                        <h3 class="h3">Budget VPS</h3>
+                        <div class="price">₹49<span>/ start</span></div>
+                        <p class="text-muted" style="margin-bottom: 0.5rem; font-size: 0.85rem;">Low Cost Entry</p>
+                        <ul class="features-list">
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Minecraft / SAMP / GTA</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Full Root Access</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Any Panel Supported</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline" style="width:100%; margin-top:2rem;">Order VPS</a>
+                    </div></div>
+
+                </div>
+
+                <h3 class="h3 text-accent" style="margin: 4rem 0 1.5rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">WEB & APP DEVELOPMENT</h3>
+                <div class="grid feature-grid">
+                    <div class="tilt-card"><div class="card-content glass-panel">
+                        <span class="badge">Cheapest</span>
+                        <h3 class="h3">Basic Web</h3>
+                        <div class="price">₹999 <span>/ start</span></div>
+                        <ul class="features-list">
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Single Page / Portfolio</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Responsive Design</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> 3 Days Delivery</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline" style="width:100%; margin-top:2rem;">Order Web</a>
+                    </div></div>
+
+                    <div class="tilt-card"><div class="card-content glass-panel" style="border-color:var(--glow-accent);">
+                        <span class="badge">Best Value</span>
+                        <h3 class="h3 text-accent">Android App</h3>
+                        <div class="price">₹2999 <span>/ start</span></div>
+                        <ul class="features-list">
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Hybrid App (WebView/React)</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Admin Panel Included</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Play Store Ready</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary" style="width:100%; margin-top:2rem;">Order App</a>
+                    </div></div>
+
+                    <div class="tilt-card"><div class="card-content glass-panel">
+                        <h3 class="h3">Full Custom</h3>
+                        <div class="price">Quote</div>
+                        <ul class="features-list">
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> E-commerce / SaaS</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Database Integration</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Priority Support</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline" style="width:100%; margin-top:2rem;">Contact Us</a>
+                    </div></div>
+                </div>
+
+                <h3 class="h3 text-accent" style="margin: 4rem 0 1.5rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">DISCORD BOTS DEVELOPMENT</h3>
+                <div class="grid feature-grid">
+                    <div class="tilt-card"><div class="card-content glass-panel">
+                        <span class="badge" style="background:#fff; color:#000;">Starter</span>
+                        <h3 class="h3">Nano Bot</h3>
+                        <div class="price">₹199 <span>/ once</span></div>
+                        <p class="text-muted">5 Custom Commands</p>
+                        <a href="#contact" class="btn btn-outline" style="width:100%; margin-top:1rem;">Order Nano</a>
+                    </div></div>
+
+                    <div class="tilt-card"><div class="card-content glass-panel">
+                        <h3 class="h3 text-accent">Lite Bot</h3>
+                        <div class="price">₹399 <span>/ once</span></div>
+                        <p class="text-muted">Moderation + Auto-role</p>
+                        <a href="#contact" class="btn btn-outline" style="width:100%; margin-top:1rem;">Order Lite</a>
+                    </div></div>
+
+                    <div class="tilt-card"><div class="card-content glass-panel">
+                        <h3 class="h3">Pro Bot</h3>
+                        <div class="price">₹1499 <span>/ once</span></div>
+                        <p class="text-muted">Economy, DB, Levelling</p>
+                        <a href="#contact" class="btn btn-primary" style="width:100%; margin-top:1rem;">Order Pro</a>
+                    </div></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="page-section">
+            <div class="container section-py">
+                <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;">
+                    <div>
+                        <h1 class="h1">Let's build something <span class="text-gradient">Advanced.</span></h1>
+                        <p class="text-muted" style="margin: 1.5rem 0;">
+                            Ready to upgrade? Join our Discord for the fastest response, or drop an email.
+                        </p>
+                        <div style="margin-bottom: 2rem;">
+                            <h3 class="h3 text-accent">zynexforge@gmail.com</h3>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="https://dsc.gg/zynex-forge" target="_blank" class="btn btn-primary">
+                                <svg width="20" fill="white" viewBox="0 0 24 24" style="margin-right: 8px;"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.007-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+                                Join Discord
+                            </a>
+                            <a href="https://github.com/ZynexForge" target="_blank" class="btn btn-outline">GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel" style="padding: 2.5rem; border-radius: 12px;">
+                        <h3 class="h3">Quick Message</h3>
+                        <form class="contact-form" onsubmit="event.preventDefault(); window.open('https://dsc.gg/zynex-forge');">
+                            <input type="text" placeholder="Name" required>
+                            <input type="email" placeholder="Email" required>
+                            <textarea rows="4" placeholder="Project details..." required></textarea>
+                            <button type="submit" class="btn btn-primary" style="width:100%">Send via Discord</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="privacy" class="page-section">
+            <div class="container section-py">
+                <div class="glass-panel" style="padding: 3rem; border-radius: 12px;">
+                    <h1 class="h2">Privacy Policy</h1>
+                    <div class="legal-text">
+                        <h2>1. Information We Collect</h2>
+                        <p>We collect basic information required to provide our services, including Discord user IDs, email addresses (if provided for invoices), and server details necessary for bot configuration.</p>
+                        <h2>2. How We Use Data</h2>
+                        <p>Data is used strictly for service delivery, support communication, and system stability. We do not sell or share data with third parties.</p>
+                        <h2>3. Security</h2>
+                        <p>We employ industry-standard encryption and security practices to protect your infrastructure and data.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="terms" class="page-section">
+            <div class="container section-py">
+                <div class="glass-panel" style="padding: 3rem; border-radius: 12px;">
+                    <h1 class="h2">Terms of Service</h1>
+                    <div class="legal-text">
+                        <h2>1. Acceptance</h2>
+                        <p>By purchasing any service from ZynexForge, you agree to these terms. Services are digital and non-tangible.</p>
+                        <h2>2. Refunds</h2>
+                        <p>Due to the nature of digital work and setup time, refunds are only issued if we fail to deliver the agreed-upon service within the specified timeframe.</p>
+                        <h2>3. Usage</h2>
+                        <p>You may not use our hosting or bots for illegal activities. We reserve the right to terminate services for violations without refund.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="brand" style="margin-bottom: 1.5rem;">
+                        <img src="https://cdn.discordapp.com/attachments/1353980807966101539/1462459818043379806/Picsart_25-12-13_18-39-32-324.png?ex=696e4557&is=696cf3d7&hm=5b75990f1b5ffe302a8254e8110489ec92efc405d789c3f4972dbbc027a8e20b&" alt="ZynexForge" class="brand-logo">
+                        <span class="brand-name">ZynexForge</span>
+                    </div>
+                    <p class="text-muted" style="font-size: 0.9rem; line-height: 1.6;">
+                        Premium development studio engineered for performance. We build digital assets that help communities grow.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="https://dsc.gg/zynex-forge">Careers</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Web Development</a></li>
+                        <li><a href="#services">App Development</a></li>
+                        <li><a href="#pricing">Discord Bots</a></li>
+                        <li><a href="#services">Hosting Setup</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="https://dsc.gg/zynex-forge">Discord Community</a></li>
+                        <li><a href="https://github.com/ZynexForge">GitHub</a></li>
+                        <li><a href="https://youtube.com/@zynexforge-17">YouTube</a></li>
+                        <li><a href="mailto:zynexforge@gmail.com">Email Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 ZynexForge. All rights reserved.</div>
+                <div class="flex gap-4">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. Routing ---
+        const sections = document.querySelectorAll('.page-section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function handleRoute() {
+            let hash = window.location.hash || '#home';
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === hash);
+            });
+            const target = document.querySelector(hash);
+            if(target) {
+                sections.forEach(s => s.classList.remove('active'));
+                window.scrollTo(0,0);
+                setTimeout(() => target.classList.add('active'), 10);
+            }
+        }
+        window.addEventListener('hashchange', handleRoute);
+        window.addEventListener('load', handleRoute);
+
+        // --- 2. Mobile Menu ---
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+
+        // --- 3. 3D Card Tilt & Parallax ---
+        if(window.matchMedia("(min-width: 900px)").matches) {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 15;
+                    const y = ((e.clientY - rect.top) / rect.height - 0.5) * -15;
+                    card.querySelector('.card-content').style.transform = `rotateX(${y}deg) rotateY(${x}deg)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.querySelector('.card-content').style.transform = `rotateX(0) rotateY(0)`;
+                });
+            });
+
+            // Gyroscope Parallax Logic
+            const core = document.querySelector('.reactor');
+            document.addEventListener('mousemove', e => {
+                const x = (window.innerWidth - e.pageX * 2) / 60;
+                const y = (window.innerHeight - e.pageY * 2) / 60;
+                if(core) core.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+            });
+        }
+    </script>
+</body>
+</html>
